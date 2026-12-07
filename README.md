@@ -200,6 +200,7 @@ docker compose -f compose.prod.yaml up --build -d
 | `lint` | `eslint` |
 | `typecheck` | `next typegen && tsc --noEmit` |
 | `test` | `vitest run` |
+| `test:coverage` | `vitest run --coverage` |
 | `postinstall` | `prisma generate --config prisma7.config.ts` |
 
 > O `typecheck` roda `next typegen` antes do `tsc` porque o Next.js 16 gera os tipos de rota (`LayoutProps`, `PageProps`, `RouteContext`) em `.next/types` — sem esse passo o `tsc` acusa `Cannot find name 'LayoutProps'`.
@@ -216,7 +217,7 @@ Workflow: `.github/workflows/ci.yml` (planejamento em `docs/ci-plan.md`).
 | --- | --- | --- |
 | `lint` | Lint | `npm run lint` (ESLint 9 + `eslint-config-next`). |
 | `typecheck` | Typecheck | `npm run typecheck` (`next typegen` + `tsc --noEmit`). |
-| `test` | Test | `npm test` (Vitest). |
+| `test` | Test | `npm run test:coverage` (Vitest + cobertura v8, publica `coverage-report`). |
 | `build` | Build | `npm run build` (`next build`). **Condicional**: só roda com `CI_BUILD_ENABLED=true`. |
 
 Detalhes que valem saber:
