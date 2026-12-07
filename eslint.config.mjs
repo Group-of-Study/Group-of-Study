@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Client do Prisma gerado (src/generated/prisma), gitignored.
     "src/generated/**",
+    // Relatório de cobertura do Vitest, gitignored.
+    "coverage/**",
   ]),
 ]);
 
