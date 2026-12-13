@@ -15,7 +15,8 @@ export const auth = betterAuth({
     user: {
         // Troca de e-mail na página de configurações. Ainda não há envio de e-mail
         // (GOS-031/GOS-032), então o e-mail muda na hora, sem link de confirmação.
-        // A action confere a senha atual antes de trocar.
+        // A action confere a senha atual antes de trocar, e o endpoint HTTP direto
+        // (/api/auth/change-email) fica bloqueado em src/app/api/auth/[...all]/route.ts.
         changeEmail: {
             enabled: true,
             updateEmailWithoutVerification: true,
