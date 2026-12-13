@@ -59,8 +59,6 @@ export async function GET(
         createdAt: true,
         status: true,
         visibility: true,
-        creatorId: true,
-        leaderId: true,
 
         creator: {
           select: {
@@ -112,15 +110,7 @@ export async function GET(
       (member) => member.userId === user.id,
     );
 
-    const canAccessPrivateGroup =
-      isMember ||
-      group.creatorId === user.id ||
-      group.leaderId === user.id;
-
-    if (
-      group.visibility === "PRIVATE" &&
-      !canAccessPrivateGroup
-    ) {
+    if (group.visibility === "PRIVATE" && !isMember) {
       return NextResponse.json(
         { error: "Grupo não encontrado." },
         { status: 404 },
