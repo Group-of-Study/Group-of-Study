@@ -16,7 +16,7 @@ function isBlockedAuthPath(request: Request): boolean {
     } catch {
         // Mantém o pathname bruto se houver sequência percent-encoded inválida.
     }
-    const normalized = decodedPathname.replace(/\/+$/, "").toLowerCase();
+    const normalized = decodedPathname.replace(/\/{2,}/g, "/").replace(/\/+$/, "").toLowerCase();
     return BLOCKED_AUTH_PATHS.has(normalized);
 }
 

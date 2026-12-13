@@ -43,6 +43,7 @@ describe("Route Handler /api/auth/[...all]", () => {
 
     it.each([
         "http://localhost:3000/api/auth/change-email/",
+        "http://localhost:3000/api/auth//change-email",
         "http://localhost:3000/api/auth/CHANGE-EMAIL",
         "http://localhost:3000/api/auth/change%2Demail",
         "http://localhost:3000/api/auth/change-email?callbackURL=/dashboard",
